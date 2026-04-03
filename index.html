@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StellarQR - Premium QR Generator</title>
+    <meta name="description" content="Generate beautiful, high-quality, and custom QR codes with logos and unique styles instantly.">
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+    <!-- QR Code Styling Library -->
+    <script type="text/javascript" src="https://unpkg.com/qr-code-styling@1.5.0/lib/qr-code-styling.js"></script>
+    <!-- Cropper.js -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.5.13/cropper.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.5.13/cropper.min.js"></script>
+</head>
+<body>
+    <div class="background-blobs">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <main class="container">
+        <header>
+            <h1 class="logo-text">Stellar<span>QR</span></h1>
+            <p class="subtitle">Craft premium QR codes with personality</p>
+        </header>
+
+        <section class="generator-workspace">
+            <div class="controls-panel glass">
+                <div class="control-group">
+                    <label for="qr-data">Content / URL</label>
+                    <input type="text" id="qr-data" placeholder="https://example.com" value="https://google.com">
+                </div>
+
+                <div class="control-tabs">
+                    <button class="tab-btn active" data-tab="style">Style</button>
+                    <button class="tab-btn" data-tab="colors">Colors</button>
+                    <button class="tab-btn" data-tab="logo">Logo</button>
+                </div>
+
+                <div class="tab-content active" id="tab-style">
+                    <div class="control-grid">
+                        <div class="control-item">
+                            <label for="dot-type">Dots Style</label>
+                            <select id="dot-type">
+                                <option value="rounded">Rounded</option>
+                                <option value="dots">Dots</option>
+                                <option value="classy">Classy</option>
+                                <option value="classy-rounded">Classy Rounded</option>
+                                <option value="square">Square</option>
+                                <option value="extra-rounded">Extra Rounded</option>
+                            </select>
+                        </div>
+                        <div class="control-item">
+                            <label for="corner-type">Corners Style</label>
+                            <select id="corner-type">
+                                <option value="extra-rounded">Extra Rounded</option>
+                                <option value="dot">Dot</option>
+                                <option value="square">Square</option>
+                            </select>
+                        </div>
+                        <div class="control-item">
+                            <label for="corner-dot-type">Corner Dots</label>
+                            <select id="corner-dot-type">
+                                <option value="dot">Dot</option>
+                                <option value="square">Square</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tab-content" id="tab-colors">
+                    <div class="control-grid">
+                        <div class="control-item full-width">
+                            <label for="bg-color">Background Color</label>
+                            <div class="color-picker-wrapper">
+                                <input type="color" id="bg-color" value="#0f172a">
+                            </div>
+                        </div>
+
+                        <div class="control-divider">Dots Appearance</div>
+                        
+                        <div class="control-item">
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="dot-gradient-toggle"> Gradient Dots
+                            </label>
+                        </div>
+
+                        <div class="control-item">
+                            <label for="dot-color-1">Primary Color</label>
+                            <div class="color-picker-wrapper">
+                                <input type="color" id="dot-color-1" value="#ffffff">
+                            </div>
+                        </div>
+
+                        <div id="dot-gradient-controls" class="control-grid full-width" style="display: none; grid-column: span 2;">
+                            <div class="control-item">
+                                <label for="dot-color-2">Secondary Color</label>
+                                <div class="color-picker-wrapper">
+                                    <input type="color" id="dot-color-2" value="#9333ea">
+                                </div>
+                            </div>
+                            <div class="control-item">
+                                <label for="dot-gradient-type">Gradient Type</label>
+                                <select id="dot-gradient-type">
+                                    <option value="linear">Linear</option>
+                                    <option value="radial">Radial</option>
+                                </select>
+                            </div>
+                            <div class="control-item full-width">
+                                <label for="dot-gradient-rotation">Gradient Rotation</label>
+                                <input type="range" id="dot-gradient-rotation" min="0" max="360" value="45">
+                            </div>
+                        </div>
+
+                        <div class="control-divider">Corners Appearance</div>
+
+                        <div class="control-item">
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="corner-gradient-toggle"> Gradient Corners
+                            </label>
+                        </div>
+
+                        <div class="control-item">
+                            <label for="corner-color-1">Corner Color</label>
+                            <div class="color-picker-wrapper">
+                                <input type="color" id="corner-color-1" value="#ffffff">
+                            </div>
+                        </div>
+
+                        <div id="corner-gradient-controls" class="control-grid full-width" style="display: none; grid-column: span 2;">
+                            <div class="control-item">
+                                <label for="corner-color-2">Corner Secondary</label>
+                                <div class="color-picker-wrapper">
+                                    <input type="color" id="corner-color-2" value="#2dd4bf">
+                                </div>
+                            </div>
+                            <div class="control-item">
+                                <label for="corner-gradient-type">Gradient Type</label>
+                                <select id="corner-gradient-type">
+                                    <option value="linear">Linear</option>
+                                    <option value="radial">Radial</option>
+                                </select>
+                            </div>
+                            <div class="control-item full-width">
+                                <label for="corner-gradient-rotation">Gradient Rotation</label>
+                                <input type="range" id="corner-gradient-rotation" min="0" max="360" value="45">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tab-content" id="tab-logo">
+                    <div class="control-item">
+                        <label>Identity Logo</label>
+                        <div class="file-upload">
+                            <label for="logo-upload" class="upload-area" id="drop-area">
+                                <span class="upload-icon">✨</span>
+                                <span class="upload-text">Upload Custom Logo</span>
+                                <input type="file" id="logo-upload" accept="image/*" hidden>
+                            </label>
+                        </div>
+                        
+                        <div class="logo-controls" id="logo-controls-group" style="display: none;">
+                            <div class="control-item">
+                                <label for="logo-scale">Logo Scale</label>
+                                <input type="range" id="logo-scale" min="0.1" max="0.5" step="0.05" value="0.3">
+                            </div>
+                            <div class="control-item">
+                                <label for="logo-margin">Logo Margin</label>
+                                <input type="range" id="logo-margin" min="0" max="20" step="1" value="10">
+                            </div>
+                            <button id="recrop-logo" class="btn-outline">Re-crop Logo</button>
+                        </div>
+                        <button id="clear-logo" class="btn-secondary" style="margin-top: 1rem;">Remove Logo</button>
+                    </div>
+                </div>
+
+                <div class="export-actions">
+                    <button id="download-png" class="btn-primary">Download PNG</button>
+                    <button id="download-svg" class="btn-outline">SVG</button>
+                </div>
+            </div>
+
+            <div class="preview-panel">
+                <div class="qr-canvas-wrapper glass" id="canvas-container">
+                    <!-- QR code will be rendered here -->
+                </div>
+                <div class="preview-footer">
+                    <span>Live Preview</span>
+                    <div class="pulse-dot"></div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Cropping Modal -->
+    <div id="cropper-modal" class="modal">
+        <div class="modal-content glass">
+            <h3>Crop your logo</h3>
+            <div class="cropper-container">
+                <img id="cropper-image" src="" alt="To crop">
+            </div>
+            <div class="modal-actions">
+                <button id="cancel-crop" class="btn-outline">Cancel</button>
+                <button id="confirm-crop" class="btn-primary">Apply Crop</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="index.js"></script>
+</body>
+</html>
